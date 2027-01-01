@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en-IN">
+<head><base href="/">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Page not found | Fin by Mukul</title>
+<meta name="description" content="This page does not exist.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#DDF0FD">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/img/touch-icon.png">
+<link rel="preload" href="assets/fonts/AnekLatin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/site.css">
+<script>(function(){var c=document.documentElement.classList,f=null;c.add('js');
+/* Animations play for everyone. A visitor who presses pause on Home keeps them off on every page. */
+var calm=false;try{calm=localStorage.getItem('fin-still')==='1'}catch(e){}
+try{f=sessionStorage.getItem('fin-inside');sessionStorage.removeItem('fin-inside')}catch(e){}
+c.add(calm?'calm':'move');
+var n=performance.getEntriesByType('navigation')[0];
+if('p-404'==='p-home'&&!calm&&!f&&!(n&&n.type==='back_forward')){c.add('intro');setTimeout(function(){c.remove('intro')},7000)}
+['pageswap','pagereveal'].forEach(function(k){addEventListener(k,function(e){var t=e.viewTransition;if(t){t.ready.catch(function(){});t.finished.catch(function(){})}})})})()</script>
+</head>
+<body class="p-404">
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="head">
+  <a class="logo" href="index.html" aria-label="Fin by Mukul, home"><svg class="wm" viewBox="0 0 149 73" aria-hidden="true"><g transform="translate(-5 71) scale(.05 -.05)"><path d="M129 0V1278H466V0Z"/><path d="M314 429V708H1127V429Z"/><path d="M179 999V1278H1145V999Z"/><path transform="translate(1224)" d="M114 0V973H447V0Z"/><path transform="translate(1785)" d="M842 0V528Q842 584 826 629Q810 674 771 700Q731 726 659 726Q600 726 557 707Q514 688 485 656Q457 625 440 586L396 742H447Q464 815 507 873Q549 932 624 966Q698 1001 810 1001Q935 1001 1015 955Q1096 909 1136 819Q1176 729 1176 596V0Z"/><path transform="translate(1785)" d="M113 0V973H446L434 696L447 664V0Z"/><circle class="wm-dot" cx="1504" cy="1226" r="186"/></g></svg><span>by Mukul</span></a>
+  <nav class="nav" aria-label="Main"><a href="index.html">Home</a><a href="about.html">About</a><a href="blog.html">Blog</a><a href="dictionary.html">Dictionary</a><a href="tools.html">Tools</a><a href="resources.html">Free Resources</a><a href="connect.html">Connect</a></nav>
+  <button class="menu-btn" type="button" aria-haspopup="dialog" aria-controls="menu">Menu<i aria-hidden="true"></i></button>
+</header>
+<dialog class="menu" id="menu" aria-label="Menu">
+  <div class="menu-top"><span class="logo" aria-hidden="true"><svg class="wm" viewBox="0 0 149 73" aria-hidden="true"><g transform="translate(-5 71) scale(.05 -.05)"><path d="M129 0V1278H466V0Z"/><path d="M314 429V708H1127V429Z"/><path d="M179 999V1278H1145V999Z"/><path transform="translate(1224)" d="M114 0V973H447V0Z"/><path transform="translate(1785)" d="M842 0V528Q842 584 826 629Q810 674 771 700Q731 726 659 726Q600 726 557 707Q514 688 485 656Q457 625 440 586L396 742H447Q464 815 507 873Q549 932 624 966Q698 1001 810 1001Q935 1001 1015 955Q1096 909 1136 819Q1176 729 1176 596V0Z"/><path transform="translate(1785)" d="M113 0V973H446L434 696L447 664V0Z"/><circle class="wm-dot" cx="1504" cy="1226" r="186"/></g></svg><span>by Mukul</span></span><button class="menu-btn is-open" type="button" data-close>Close<i aria-hidden="true"></i></button></div>
+  <nav aria-label="Menu"><a href="index.html">Home</a><a href="about.html">About</a><a href="blog.html">Blog</a><a href="dictionary.html">Dictionary</a><a href="tools.html">Tools</a><a href="resources.html">Free Resources</a><a href="connect.html">Connect</a><a href="ask.html">Ask a question</a></nav>
+</dialog>
+<main id="main" tabindex="-1">
+<div class="wrap lost"><h1>This page doesn’t exist</h1><p class="lede">It may have moved, or the link may have a typo.</p><p class="acts"><a class="btn" href="index.html">Go to the home page</a><a class="btn ghost" href="blog.html">Read the blog</a></p></div>
+
+</main>
+<footer class="foot"><div class="wrap foot-in">
+  <p>© Mukul Goyal. For learning only, not investment, tax or legal advice. <a href="privacy.html">Privacy</a></p>
+  <div class="foot-r"><div class="logos"><a href="https://www.linkedin.com/in/mukulgoyal30/" aria-label="LinkedIn" target="_blank" rel="noopener"><img class="lg lg-linkedin" src="assets/img/logos/linkedin.png" alt="" width="32" height="32"></a><a href="https://www.instagram.com/_mukul.goyal/" aria-label="Instagram" target="_blank" rel="noopener"><img class="lg lg-instagram" src="assets/img/logos/instagram.svg" alt="" width="32" height="32"></a><a href="https://www.youtube.com/channel/UCrnnc8oRwkljtzzZK6Nwyog" aria-label="YouTube" target="_blank" rel="noopener"><img class="lg lg-youtube" src="assets/img/logos/youtube.svg" alt="" width="40" height="28"></a><a href="mailto:financesimplifiedbymukul@gmail.com" aria-label="Email"><img class="lg lg-email" src="assets/img/logos/gmail.svg" alt="" width="37" height="28"></a></div></div>
+</div></footer>
+<script src="assets/js/calc.js"></script>
+<script src="assets/js/site.js"></script>
+
+</body>
+</html>
