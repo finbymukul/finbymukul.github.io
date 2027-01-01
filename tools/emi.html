@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EMI calculator | Fin by Mukul</title>
+<meta name="description" content="Work out a loan instalment and see how much of it is interest.">
+<meta property="og:site_name" content="Fin by Mukul">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_IN">
+<meta property="og:title" content="EMI calculator | Fin by Mukul">
+<meta property="og:description" content="Work out a loan instalment and see how much of it is interest.">
+<link rel="canonical" href="https://finbymukul.com/tools/emi.html">
+<meta property="og:url" content="https://finbymukul.com/tools/emi.html">
+<meta property="og:image" content="https://finbymukul.com/assets/img/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Money talks. I translate. Fin by Mukul.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#DDF0FD">
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../assets/img/touch-icon.png">
+<link rel="preload" href="../assets/fonts/AnekLatin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/css/site.css">
+<script>(function(){var c=document.documentElement.classList,f=null;c.add('js');
+/* Animations play for everyone. A visitor who presses pause on Home keeps them off on every page. */
+var calm=false;try{calm=localStorage.getItem('fin-still')==='1'}catch(e){}
+try{f=sessionStorage.getItem('fin-inside');sessionStorage.removeItem('fin-inside')}catch(e){}
+c.add(calm?'calm':'move');
+var n=performance.getEntriesByType('navigation')[0];
+if('p-tool'==='p-home'&&!calm&&!f&&!(n&&n.type==='back_forward')){c.add('intro');setTimeout(function(){c.remove('intro')},7000)}
+['pageswap','pagereveal'].forEach(function(k){addEventListener(k,function(e){var t=e.viewTransition;if(t){t.ready.catch(function(){});t.finished.catch(function(){})}})})})()</script>
+</head>
+<body class="p-tool">
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="head">
+  <a class="logo" href="../index.html" aria-label="Fin by Mukul, home"><svg class="wm" viewBox="0 0 149 73" aria-hidden="true"><g transform="translate(-5 71) scale(.05 -.05)"><path d="M129 0V1278H466V0Z"/><path d="M314 429V708H1127V429Z"/><path d="M179 999V1278H1145V999Z"/><path transform="translate(1224)" d="M114 0V973H447V0Z"/><path transform="translate(1785)" d="M842 0V528Q842 584 826 629Q810 674 771 700Q731 726 659 726Q600 726 557 707Q514 688 485 656Q457 625 440 586L396 742H447Q464 815 507 873Q549 932 624 966Q698 1001 810 1001Q935 1001 1015 955Q1096 909 1136 819Q1176 729 1176 596V0Z"/><path transform="translate(1785)" d="M113 0V973H446L434 696L447 664V0Z"/><circle class="wm-dot" cx="1504" cy="1226" r="186"/></g></svg><span>by Mukul</span></a>
+  <nav class="nav" aria-label="Main"><a href="../index.html">Home</a><a href="../about.html">About</a><a href="../blog.html">Blog</a><a href="../dictionary.html">Dictionary</a><a href="../tools.html" aria-current="true">Tools</a><a href="../resources.html">Free Resources</a><a href="../connect.html">Connect</a></nav>
+  <button class="menu-btn" type="button" aria-haspopup="dialog" aria-controls="menu">Menu<i aria-hidden="true"></i></button>
+</header>
+<dialog class="menu" id="menu" aria-label="Menu">
+  <div class="menu-top"><span class="logo" aria-hidden="true"><svg class="wm" viewBox="0 0 149 73" aria-hidden="true"><g transform="translate(-5 71) scale(.05 -.05)"><path d="M129 0V1278H466V0Z"/><path d="M314 429V708H1127V429Z"/><path d="M179 999V1278H1145V999Z"/><path transform="translate(1224)" d="M114 0V973H447V0Z"/><path transform="translate(1785)" d="M842 0V528Q842 584 826 629Q810 674 771 700Q731 726 659 726Q600 726 557 707Q514 688 485 656Q457 625 440 586L396 742H447Q464 815 507 873Q549 932 624 966Q698 1001 810 1001Q935 1001 1015 955Q1096 909 1136 819Q1176 729 1176 596V0Z"/><path transform="translate(1785)" d="M113 0V973H446L434 696L447 664V0Z"/><circle class="wm-dot" cx="1504" cy="1226" r="186"/></g></svg><span>by Mukul</span></span><button class="menu-btn is-open" type="button" data-close>Close<i aria-hidden="true"></i></button></div>
+  <nav aria-label="Menu"><a href="../index.html">Home</a><a href="../about.html">About</a><a href="../blog.html">Blog</a><a href="../dictionary.html">Dictionary</a><a href="../tools.html" aria-current="true">Tools</a><a href="../resources.html">Free Resources</a><a href="../connect.html">Connect</a><a href="../ask.html">Ask a question</a></nav>
+</dialog>
+<main id="main" tabindex="-1">
+<div class="wrap top"><p class="crumb"><a href="../tools.html">Tools</a></p>
+  <h1>What does the loan really cost?</h1><p class="lede">Work out the monthly instalment, then see how much of it pays for the borrowing.</p></div>
+<div class="wrap tool" data-tool="emi">
+  <form class="inputs" novalidate aria-label="Inputs"><h2>Your numbers</h2><p class="fine">The starting values are illustrative.</p>
+<div class="field"><label for="p">Loan amount</label><div class="num"><span>₹</span><input id="p" type="text" inputmode="decimal" autocomplete="off" value="5000000" data-default="5000000" data-min="1000" data-max="1000000000" aria-describedby="p-e"></div><input type="range" aria-label="Loan amount, slider" data-for="p" min="100000" max="20000000" step="50000"><p class="err" id="p-e"></p></div>
+<div class="field"><label for="r">Interest rate per year</label><div class="num"><input id="r" type="text" inputmode="decimal" autocomplete="off" value="8.5" data-default="8.5" data-min="0" data-max="50" aria-describedby="r-e"><span>%</span></div><input type="range" aria-label="Interest rate per year, slider" data-for="r" min="0" max="24" step="0.05"><p class="err" id="r-e"></p></div>
+<div class="field"><label for="y">Repaid over</label><p class="hint" id="y-h">Whole years.</p><div class="num"><input id="y" type="text" inputmode="decimal" autocomplete="off" value="20" data-default="20" data-min="1" data-max="40" aria-describedby="y-e y-h"><span>years</span></div><input type="range" aria-label="Repaid over, slider" data-for="y" min="1" max="40" step="1"><p class="err" id="y-e"></p></div>
+  <button type="reset" class="btn ghost">Reset to starting values</button></form>
+  <section class="results" aria-label="Result"><div class="res-live"><p class="res-l">Monthly instalment</p><p class="big" id="r-main" role="status"></p><p class="say" id="r-say"></p>
+ <div class="chart" id="r-chart" role="img"></div><p class="key"><span class="k-r">Interest</span><span class="k-k">Principal</span></p>
+ <dl class="lines"><div><dt>Amount borrowed</dt><dd id="r-p"></dd></div><div><dt>Total interest</dt><dd id="r-i"></dd></div><div class="sum"><dt>Total paid back</dt><dd id="r-t"></dd></div></dl>
+ <details><summary>Show the yearly figures</summary><div class="table" tabindex="0" role="region" aria-label="Yearly figures"><table id="r-table"></table></div></details></div><p class="bad" role="status" hidden>Fix the marked input to see a result.</p></section>
+</div>
+<section class="how"><div class="wrap"><h2>How this is worked out</h2><div class="how-in"><figure class="formula"><p>EMI = <span class="frac"><span>P × r × (1 + r)<sup>n</sup></span><span class="vh"> divided by </span><span>(1 + r)<sup>n</sup> − 1</span></span></p><dl><div><dt>P</dt><dd>amount borrowed</dd></div><div><dt>r</dt><dd>yearly rate divided by 12</dd></div><div><dt>n</dt><dd>number of months</dd></div></dl></figure>
+ <div><h3>What it assumes</h3><ul><li>The rate stays the same for the whole loan.</li><li>Interest is charged every month on the balance still owed.</li><li>There are no fees, insurance, missed payments or early repayments.</li></ul><p>Your lender’s figure can differ because of rounding, charges or the date the loan starts.</p><p><a class="lnk" href="../blog/first-year-of-an-emi.html">Read where the first year goes</a></p></div></div></div></section>
+
+</main>
+<footer class="foot"><div class="wrap foot-in">
+  <p>© Mukul Goyal. For learning only, not investment, tax or legal advice. <a href="../privacy.html">Privacy</a></p>
+  <div class="foot-r"><div class="logos"><a href="https://www.linkedin.com/in/mukulgoyal30/" aria-label="LinkedIn" target="_blank" rel="noopener"><img class="lg lg-linkedin" src="../assets/img/logos/linkedin.png" alt="" width="32" height="32"></a><a href="https://www.instagram.com/_mukul.goyal/" aria-label="Instagram" target="_blank" rel="noopener"><img class="lg lg-instagram" src="../assets/img/logos/instagram.svg" alt="" width="32" height="32"></a><a href="https://www.youtube.com/channel/UCrnnc8oRwkljtzzZK6Nwyog" aria-label="YouTube" target="_blank" rel="noopener"><img class="lg lg-youtube" src="../assets/img/logos/youtube.svg" alt="" width="40" height="28"></a><a href="mailto:financesimplifiedbymukul@gmail.com" aria-label="Email"><img class="lg lg-email" src="../assets/img/logos/gmail.svg" alt="" width="37" height="28"></a></div></div>
+</div></footer>
+<script src="../assets/js/calc.js"></script>
+<script src="../assets/js/site.js"></script>
+<script src="../assets/js/tools.js"></script>
+</body>
+</html>
