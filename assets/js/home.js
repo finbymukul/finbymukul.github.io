@@ -36,7 +36,11 @@
 
   const run = (v, on) => { if (!v || calm) return; on = on && !held; if (on && v.paused) { const k = v.play(); if (k) k.catch(() => { /* the still picture stays */ }); } else if (!on && !v.paused) v.pause(); };
   [va, vb].forEach((v) => v && v.addEventListener("playing", () => v.classList.add("on"), { once: true }));
-  function size() { const d = Math.min(devicePixelRatio || 1, 1.5); W = pin.clientWidth; H = pin.clientHeight; cv.width = W * d; cv.height = H * d; g.setTransform(d, 0, 0, d, 0, 0); g.textBaseline = "middle"; shades(); scroll(); }
+  function size() { const d = Math.min(devicePixelRatio || 1, 1.5); W = pin.clientWidth; H = pin.clientHeight; cv.width = W * d; cv.height = H * d; g.setTransform(d, 0, 0, d, 0, 0); g.textBaseline = "middle"; room(); shades(); scroll(); }
+  // On a narrow screen the candles sit in the space between the sentence and the chat bubbles.
+  let small = false, mid = 0, gap = 0;
+  function room() { const c = sa.querySelector(".hero-copy"), k = sa.querySelector(".talk"), a = c.offsetTop + c.offsetHeight; small = getComputedStyle(sa).flexDirection === "column"; gap = k.offsetTop - a; mid = a + gap / 2; }
+  if (document.fonts) document.fonts.ready.then(room);
   function scroll() {
     const r = stage.getBoundingClientRect(), all = r.height - H; p = clamp(-r.top / all);
     const q = clamp((p - .2) / .5), t = ease(p / .34), u = ease((p - .56) / .2);
@@ -69,10 +73,10 @@
     shade = W <= 900 ? [mk(1, [[0, "#123468e0"], [.4, "#1234688c"], [.66, "#12346800"], [1, "#12346873"]])] : [mk(1, [[0, "#1B5FAE99"], [.26, "#1B5FAE00"]]), mk(0, [[0, "#123468cc"], [.36, "#12346885"], [.68, "#12346800"]])]; };
   function draw(ms) {
     g.clearRect(0, 0, W, H);
-    const small = W < 900 && H > 500, step = small ? 20 : 30, n = Math.ceil(W / step) + 2, life = 1500, f = calm ? .7 : clamp((ms - born) / life), e = ease(f);
+    const step = small ? 20 : 30, n = Math.ceil(W / step) + 2, life = 1500, f = calm ? .7 : clamp((ms - born) / life), e = ease(f);
     now.c = now.o + (now.to - now.o) * e + (calm ? 0 : Math.sin(ms / 130 + now.n * 9) * .05 * (1 - e)); now.h = Math.max(now.h, now.c); now.l = Math.min(now.l, now.c);
-    const q = clamp((p - .2) / .5), y0 = H * (small ? .56 : .27), amp = H * (small ? .06 : .105), fade = 1 - ease((q - .05) / .3) + ease((p - .74) / .14), list = [...rows.slice(-n), now];
-    if (fade > 0) list.forEach((k, i) => { const x = W - step * (list.length - 1 - i) - step * (.6 + e), a = x / W; if (x > -step) candle(k, x, step * .5, y0, amp, fade * (small ? .55 : .06 + .66 * clamp((a - .3) / .35)), i % 6 === (rows.length % 6) && (small ? a < .84 : a > .5 && a < .95), list.slice(Math.max(0, i - 1), i + 4)); });
+    const q = clamp((p - .2) / .5), tight = small && gap < 110, y0 = small ? mid : H * .27, amp = small ? Math.min(H * .06, Math.max(18, gap * .22)) : H * .105, fade = 1 - ease((q - .05) / .3) + ease((p - .74) / .14), list = [...rows.slice(-n), now];
+    if (fade > 0) list.forEach((k, i) => { const x = W - step * (list.length - 1 - i) - step * (.6 + e), a = x / W; if (x > -step) candle(k, x, step * .5, y0, amp, fade * (small ? (tight ? .2 : .55) : .06 + .66 * clamp((a - .3) / .35)), i % 6 === (rows.length % 6) && (small ? !tight && a < .84 : a > .5 && a < .95), list.slice(Math.max(0, i - 1), i + 4)); });
     if (q > 0 && q < 1) { // the edge the city rises from
       const L = line(q); g.globalAlpha = 1; city(L, q); g.lineJoin = "round"; g.strokeStyle = "#ffffff55"; g.lineWidth = 12; g.beginPath(); L.forEach((a, i) => i ? g.lineTo(...a) : g.moveTo(...a)); g.stroke(); g.strokeStyle = "#fff"; g.lineWidth = small ? 3 : 4; g.stroke();
       const z = L[L.length - 3]; g.fillStyle = "#fff"; g.beginPath(); g.arc(z[0], z[1], small ? 7 : 10, 0, 7); g.fill(); g.fillStyle = "#3BA6EE"; g.beginPath(); g.arc(z[0], z[1], small ? 4 : 6, 0, 7); g.fill();
