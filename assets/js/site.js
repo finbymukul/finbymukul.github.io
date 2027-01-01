@@ -1,0 +1,84 @@
+/* Shared behaviour: menu, dialogs, reveals, number formatting, reading progress. */
+(function () {
+  const $ = (s, c) => (c || document).querySelector(s), $$ = (s, c) => [...(c || document).querySelectorAll(s)];
+  const html = document.documentElement;
+  const calm = { get matches() { return html.classList.contains("calm"); } };
+  const nf = (d) => new Intl.NumberFormat("en-IN", { minimumFractionDigits: d, maximumFractionDigits: d });
+  const sign = (n, s) => (n < 0 ? "−" : "") + s;
+  const num = (n, d = 0) => sign(n, nf(d).format(Math.abs(n)));
+  const rupee = (n, d = 0) => sign(n, "₹" + nf(d).format(Math.abs(n)));
+  const words = (n) => {
+    const a = Math.abs(n);
+    if (a >= 1e7) return sign(n, "₹" + nf(2).format(a / 1e7) + " crore");
+    if (a >= 1e5) return sign(n, "₹" + nf(2).format(a / 1e5) + " lakh");
+    return rupee(n);
+  };
+  window.Fin = { $, $$, calm, num, rupee, words };
+  Fin.opened = new Promise((r) => { Fin.open = r; }); // resolves when the opening animation ends
+  if (!$("#intro")) Fin.open();
+  // Links inside the site skip the opening animation; opening or reloading the site plays it.
+  document.addEventListener("click", (e) => { const a = e.target.closest("a[href]"); if (a && a.hash && a.pathname.replace("index.html", "") === location.pathname.replace("index.html", "")) { const m = a.closest("dialog"); if (m) m.close(); } else if (a && a.origin === location.origin && !a.target) try { sessionStorage.setItem("fin-inside", "1"); } catch (x) { /* private mode */ } });
+
+  // Dialogs: the browser handles focus and Escape; we add the close buttons and backdrop.
+  Fin.openDialog = (d) => { d.showModal(); document.documentElement.style.overflow = "hidden"; };
+  $$("dialog").forEach((d) => {
+    const shut = () => {
+      if (calm.matches || !d.classList.contains("menu")) return d.close();
+      d.classList.add("shut");
+      setTimeout(() => { d.classList.remove("shut"); d.close(); }, 190);
+    };
+    $$("[data-close]", d).forEach((b) => b.addEventListener("click", shut));
+    d.addEventListener("click", (e) => { if (e.target === d && !d.classList.contains("menu")) d.close(); });
+    d.addEventListener("close", () => { document.documentElement.style.overflow = ""; });
+  });
+  // Home: the menu bar turns white once the moving picture has scrolled away from under it.
+  if (html.contains($(".p-home"))) { const st = $("#stage"), top = () => html.classList.toggle("scrolled", scrollY > st.offsetHeight - 80); addEventListener("scroll", top, { passive: true }); top(); }
+
+  const menu = $("#menu"), mb = $(".head .menu-btn");
+  mb.addEventListener("click", () => Fin.openDialog(menu));
+  matchMedia("(min-width: 1061px)").addEventListener("change", (e) => { if (e.matches && menu.open) menu.close(); });
+  addEventListener("pagehide", () => { if (menu.open) menu.close(); });
+
+  // Blocks further down the page rise in once as they arrive.
+  if (!calm.matches && "IntersectionObserver" in window) {
+    const io = new IntersectionObserver((es) => es.forEach((e) => { if (!e.isIntersecting) return; io.unobserve(e.target); e.target.classList.add("in"); setTimeout(() => { e.target.removeAttribute("data-rise"); e.target.classList.remove("in"); }, 900); }), { rootMargin: "0px 0px -6% 0px" });
+    $$(".posts > li, .files > li, .prose .fig, .prose .formula, .prose .table, .more a, .how-in > *").forEach((el) => { if (el.getBoundingClientRect().top > innerHeight) { el.setAttribute("data-rise", ""); io.observe(el); } });
+  }
+
+  // Search + category filter, shared by Resources, Blog and the dictionary.
+  Fin.finder = (noun, onChange, sel = "#index > li") => {
+    const q = $("#q"), items = $$(sel), count = $("#count"), none = $("#none"), list = $("#index");
+    const run = () => {
+      const terms = q.value.trim().toLowerCase().split(/\s+/).filter(Boolean), cat = $("input[name=cat]:checked").value;
+      const shown = items.filter((li) => {
+        const ok = (cat === "All" || li.dataset.cat === cat) && terms.every((t) => li.dataset.text.includes(t));
+        if (ok && li.hidden && !calm.matches) li.animate([{ opacity: 0, transform: "translateY(8px)" }, {}], { duration: 220, easing: "ease-out" });
+        li.hidden = !ok; return ok;
+      });
+      list.hidden = !shown.length; none.hidden = !!shown.length;
+      count.textContent = shown.length === items.length ? `${items.length} ${noun}s` : `${shown.length} of ${items.length} ${noun}s`;
+      onChange && onChange(shown);
+    };
+    q.addEventListener("input", run);
+    $$("input[name=cat]").forEach((r) => r.addEventListener("change", run));
+    $("#clear").addEventListener("click", () => { q.value = ""; $("input[name=cat][value=All]").checked = true; run(); q.focus(); });
+    run();
+  };
+
+  // Article: reading progress and current section.
+  const bar = $(".prog i");
+  if (bar) {
+    const prose = $(".prose"), heads = $$("h2[id]", prose), links = $$(".toc a");
+    let tick = false;
+    const draw = () => {
+      tick = false;
+      const r = prose.getBoundingClientRect();
+      bar.style.setProperty("--p", Math.min(1, Math.max(0, (innerHeight * .4 - r.top) / (r.height - innerHeight * .3))).toFixed(3));
+      let cur = "";
+      heads.forEach((h) => { if (h.getBoundingClientRect().top < innerHeight * .35) cur = h.id; });
+      links.forEach((a) => { const on = a.hash === "#" + cur; a.classList.toggle("now", on); on ? a.setAttribute("aria-current", "location") : a.removeAttribute("aria-current"); });
+    };
+    addEventListener("scroll", () => { if (!tick) { tick = true; requestAnimationFrame(draw); } }, { passive: true });
+    draw();
+  }
+})();
