@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to put a price on a business | Fin by Mukul</title>
+<meta name="description" content="A discounted cash flow model, built step by step with simple numbers, and the one line in it that decides most of the answer.">
+<meta property="og:site_name" content="Fin by Mukul">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="en_IN">
+<meta property="og:title" content="How to put a price on a business | Fin by Mukul">
+<meta property="og:description" content="A discounted cash flow model, built step by step with simple numbers, and the one line in it that decides most of the answer.">
+<link rel="canonical" href="https://finbymukul.com/blog/most-of-a-dcf.html">
+<meta property="og:url" content="https://finbymukul.com/blog/most-of-a-dcf.html">
+<meta property="og:image" content="https://finbymukul.com/assets/img/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Money talks. I translate. Fin by Mukul.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#DDF0FD">
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../assets/img/touch-icon.png">
+<link rel="preload" href="../assets/fonts/AnekLatin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/css/site.css">
+<script>(function(){var c=document.documentElement.classList,f=null;c.add('js');
+/* Animations play for everyone. A visitor who presses pause on Home keeps them off on every page. */
+var calm=false;try{calm=localStorage.getItem('fin-still')==='1'}catch(e){}
+try{f=sessionStorage.getItem('fin-inside');sessionStorage.removeItem('fin-inside')}catch(e){}
+c.add(calm?'calm':'move');
+var n=performance.getEntriesByType('navigation')[0];
+if('p-art'==='p-home'&&!calm&&!f&&!(n&&n.type==='back_forward')){c.add('intro');setTimeout(function(){c.remove('intro')},7000)}
+['pageswap','pagereveal'].forEach(function(k){addEventListener(k,function(e){var t=e.viewTransition;if(t){t.ready.catch(function(){});t.finished.catch(function(){})}})})})()</script>
+</head>
+<body class="p-art">
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="head">
+  <a class="logo" href="../index.html" aria-label="Fin by Mukul, home"><svg class="wm" viewBox="0 0 149 73" aria-hidden="true"><g transform="translate(-5 71) scale(.05 -.05)"><path d="M129 0V1278H466V0Z"/><path d="M314 429V708H1127V429Z"/><path d="M179 999V1278H1145V999Z"/><path transform="translate(1224)" d="M114 0V973H447V0Z"/><path transform="translate(1785)" d="M842 0V528Q842 584 826 629Q810 674 771 700Q731 726 659 726Q600 726 557 707Q514 688 485 656Q457 625 440 586L396 742H447Q464 815 507 873Q549 932 624 966Q698 1001 810 1001Q935 1001 1015 955Q1096 909 1136 819Q1176 729 1176 596V0Z"/><path transform="translate(1785)" d="M113 0V973H446L434 696L447 664V0Z"/><circle class="wm-dot" cx="1504" cy="1226" r="186"/></g></svg><span>by Mukul</span></a>
+  <nav class="nav" aria-label="Main"><a href="../index.html">Home</a><a href="../about.html">About</a><a href="../blog.html" aria-current="true">Blog</a><a href="../dictionary.html">Dictionary</a><a href="../tools.html">Tools</a><a href="../resources.html">Free Resources</a><a href="../connect.html">Connect</a></nav>
+  <button class="menu-btn" type="button" aria-haspopup="dialog" aria-controls="menu">Menu<i aria-hidden="true"></i></button>
+</header>
+<dialog class="menu" id="menu" aria-label="Menu">
+  <div class="menu-top"><span class="logo" aria-hidden="true"><svg class="wm" viewBox="0 0 149 73" aria-hidden="true"><g transform="translate(-5 71) scale(.05 -.05)"><path d="M129 0V1278H466V0Z"/><path d="M314 429V708H1127V429Z"/><path d="M179 999V1278H1145V999Z"/><path transform="translate(1224)" d="M114 0V973H447V0Z"/><path transform="translate(1785)" d="M842 0V528Q842 584 826 629Q810 674 771 700Q731 726 659 726Q600 726 557 707Q514 688 485 656Q457 625 440 586L396 742H447Q464 815 507 873Q549 932 624 966Q698 1001 810 1001Q935 1001 1015 955Q1096 909 1136 819Q1176 729 1176 596V0Z"/><path transform="translate(1785)" d="M113 0V973H446L434 696L447 664V0Z"/><circle class="wm-dot" cx="1504" cy="1226" r="186"/></g></svg><span>by Mukul</span></span><button class="menu-btn is-open" type="button" data-close>Close<i aria-hidden="true"></i></button></div>
+  <nav aria-label="Menu"><a href="../index.html">Home</a><a href="../about.html">About</a><a href="../blog.html" aria-current="true">Blog</a><a href="../dictionary.html">Dictionary</a><a href="../tools.html">Tools</a><a href="../resources.html">Free Resources</a><a href="../connect.html">Connect</a><a href="../ask.html">Ask a question</a></nav>
+</dialog>
+<main id="main" tabindex="-1">
+<div class="prog" aria-hidden="true"><i></i></div>
+<article class="art">
+  <header class="wrap art-h"><p class="crumb"><a href="../blog.html">Blog</a></p><h1>How to put a price on a business</h1><p class="lede">A discounted cash flow model, built step by step with simple numbers, and the one line in it that decides most of the answer.</p><p class="meta"><span>Mukul Goyal</span><span>Valuation</span><span>5 min read</span></p></header>
+  <div class="wrap art-cover"><img src="../assets/img/charts.webp" alt="" loading="lazy"></div>
+  <div class="wrap art-in"><nav class="toc" aria-label="In this post"><p>In this post</p><ol><li><a href="#the-company-in-this-example">The company in this example</a></li><li><a href="#step-1-forecast-the-next-five-years">Step 1: Forecast the next five years</a></li><li><a href="#step-2-value-everything-after-that">Step 2: Value everything after that</a></li><li><a href="#step-3-from-the-business-to-one-share">Step 3: From the business to one share</a></li><li><a href="#most-of-the-answer-sits-in-one-line">Most of the answer sits in one line</a></li><li><a href="#so-show-a-range">So show a range</a></li><li><a href="#four-habits-that-keep-a-dcf-honest">Four habits that keep a DCF honest</a></li><li><a href="#when-a-dcf-is-the-wrong-tool">When a DCF is the wrong tool</a></li><li><a href="#the-short-version">The short version</a></li></ol></nav><div class="prose"><p>What would you pay for a shop that gives its owner ₹1 lakh in cash every year? You would want to know three things. How long will the cash keep coming? Will it grow? How sure can you be?</p>
+<p>A <strong>discounted cash flow</strong> model, or DCF, asks the same three questions about a company. It adds up all the cash a business is expected to produce and brings each year’s cash back to <a href="a-rupee-next-year.html">today’s value</a>.</p>
+<h2 id="the-company-in-this-example">The company in this example</h2>
+<p>These inputs are made up to keep the arithmetic clear. They do not describe a real business.</p>
+<div class="table" tabindex="0" role="region" aria-label="Table"><table><thead><tr><th>Assumption</th><th class=num>Value</th></tr></thead><tbody><tr><td>Free cash flow last year</td><td class=num>₹100 crore</td></tr><tr><td>Growth for five years</td><td class=num>12%</td></tr><tr><td>Discount rate (WACC)</td><td class=num>13%</td></tr><tr><td>Growth after year five</td><td class=num>5%</td></tr><tr><td>Net debt</td><td class=num>₹150 crore</td></tr><tr><td>Shares outstanding</td><td class=num>10 crore</td></tr></tbody></table></div>
+<p>Two terms need a translation. <strong>Free cash flow</strong> is the cash left after running the business and paying for the equipment it needs. <strong>WACC</strong> is the blended return that lenders and shareholders expect, and here it does the job of the discount rate.</p>
+<h2 id="step-1-forecast-the-next-five-years">Step 1: Forecast the next five years</h2>
+<p>Grow last year’s ₹100 crore by 12% each year. Then multiply each year by its discount factor at 13%.</p>
+<div class="table" tabindex="0" role="region" aria-label="Table"><table><thead><tr><th>Year</th><th class=num>Cash flow (₹ crore)</th><th class=num>Discount factor</th><th class=num>Worth today (₹ crore)</th></tr></thead><tbody><tr><td>1</td><td class=num>112.0</td><td class=num>0.8850</td><td class=num>99.1</td></tr><tr><td>2</td><td class=num>125.4</td><td class=num>0.7831</td><td class=num>98.2</td></tr><tr><td>3</td><td class=num>140.5</td><td class=num>0.6931</td><td class=num>97.4</td></tr><tr><td>4</td><td class=num>157.4</td><td class=num>0.6133</td><td class=num>96.5</td></tr><tr><td>5</td><td class=num>176.2</td><td class=num>0.5428</td><td class=num>95.7</td></tr><tr><td><strong>Total</strong></td><td class=num></td><td class=num></td><td class=num><strong>486.9</strong></td></tr></tbody></table></div>
+<p>Look at the last column. Cash grows at 12% but is discounted at 13%, so each year is worth slightly less than the one before.</p>
+<h2 id="step-2-value-everything-after-that">Step 2: Value everything after that</h2>
+<p>The business does not stop in year five. Nobody can forecast year six to year forever one column at a time, so the model rolls it all into a single figure called <strong>terminal value</strong>.</p>
+<figure class="formula"><p>TV = <span class="frac"><span>FCF<sub>5</sub> × (1 + g)</span><span class="vh"> divided by </span><span>WACC − g</span></span></p><dl><div><dt>TV</dt><dd>value, at the end of year five, of every cash flow after it</dd></div><div><dt>FCF<sub>5</sub></dt><dd>free cash flow in the fifth year</dd></div><div><dt>g</dt><dd>growth rate assumed to continue forever</dd></div><div><dt>WACC</dt><dd>discount rate</dd></div></dl></figure>
+<p>That gives ₹2,313 crore at the end of year five. It is still five years away, so it is multiplied by 0.5428 as well. Worth today: ₹1,255.4 crore.</p>
+<h2 id="step-3-from-the-business-to-one-share">Step 3: From the business to one share</h2>
+<p>Add the two parts and you have the value of the whole business, called <strong>enterprise value</strong>. Lenders are paid before owners, so take off the net debt. Divide what is left by the number of shares.</p>
+<div class="table" tabindex="0" role="region" aria-label="Table"><table><thead><tr><th>From business to share</th><th class=num>Amount</th></tr></thead><tbody><tr><td>Five forecast years</td><td class=num>₹486.9 crore</td></tr><tr><td>Everything after year five</td><td class=num>₹1,255.4 crore</td></tr><tr><td><strong>Enterprise value</strong></td><td class=num><strong>₹1,742.3 crore</strong></td></tr><tr><td>Less net debt</td><td class=num>₹150.0 crore</td></tr><tr><td><strong>Value for shareholders</strong></td><td class=num><strong>₹1,592.3 crore</strong></td></tr><tr><td><strong>Value per share</strong> (10 crore shares)</td><td class=num><strong>₹159.23</strong></td></tr></tbody></table></div>
+<h2 id="most-of-the-answer-sits-in-one-line">Most of the answer sits in one line</h2>
+<p>Here is the part that surprises people. The five years you forecast so carefully make up 28% of the value. The single terminal value line makes up 72%.</p>
+<figure class="fig"><svg viewBox="0 0 720 160" role="img" aria-label="Bar split into 28% for the five forecast years and 72% for everything after."><rect class="k" x="0.0" y="40" width="38.0" height="110"/><text class="inv" x="19.0" y="101" text-anchor="middle">1</text><rect class="k" x="41.0" y="40" width="37.6" height="110"/><text class="inv" x="59.8" y="101" text-anchor="middle">2</text><rect class="k" x="81.6" y="40" width="37.2" height="110"/><text class="inv" x="100.2" y="101" text-anchor="middle">3</text><rect class="k" x="121.8" y="40" width="36.9" height="110"/><text class="inv" x="140.2" y="101" text-anchor="middle">4</text><rect class="k" x="161.7" y="40" width="36.5" height="110"/><text class="inv" x="179.9" y="101" text-anchor="middle">5</text><rect class="rf" x="201.2" y="40" width="518.8" height="110"/><text class="inv b" x="223.2" y="103">Everything after year five, 72%</text><text class="b" x="0" y="24">Years one to five, 28%</text></svg><figcaption>Nearly three-quarters of the value comes from one line of the model.</figcaption></figure>
+<p>Look at the bottom of that formula. WACC less growth is a small number: 13% less 5% is 8%. Raise long-term growth to 6% and it becomes 7%. The terminal value rises by roughly 15%, and nothing about the business has changed.</p>
+<blockquote><p>When you divide by a small difference between two estimates, treat the result as a range.</p></blockquote>
+<h2 id="so-show-a-range">So show a range</h2>
+<p>This is the value per share when you move just two assumptions by one point each way.</p>
+<div class="table" tabindex="0" role="region" aria-label="Table"><table><thead><tr><th>Discount rate</th><th class=num>Growth after year five: 4%</th><th class=num>5%</th><th class=num>6%</th></tr></thead><tbody><tr><td>12%</td><td class=num>₹165.0</td><td class=num>₹185.0</td><td class=num>₹211.7</td></tr><tr><td>13%</td><td class=num>₹144.2</td><td class=num><strong>₹159.2</strong></td><td class=num>₹178.5</td></tr><tr><td>14%</td><td class=num>₹127.6</td><td class=num>₹139.2</td><td class=num>₹153.7</td></tr></tbody></table></div>
+<p>The same company is worth anywhere from about ₹128 to ₹212 a share. All nine answers come from reasonable-looking inputs. An honest summary would be "roughly ₹140 to ₹185, and here is what would push it either way". The single figure of ₹159.23 looks more certain than it is.</p>
+<h2 id="four-habits-that-keep-a-dcf-honest">Four habits that keep a DCF honest</h2>
+<ol><li><strong>Show the terminal share.</strong> Put the percentage next to the answer, so the reader knows where the value comes from.</li><li><strong>Show a grid.</strong> Give the value at a few discount rates and growth rates.</li><li><strong>Keep long-term growth modest.</strong> A company that outgrows the economy forever would eventually become the economy.</li><li><strong>Work backwards too.</strong> Start from today’s share price and ask what growth it needs. Then ask whether you believe that growth.</li></ol>
+<h2 id="when-a-dcf-is-the-wrong-tool">When a DCF is the wrong tool</h2>
+<p>A DCF needs cash flows you can forecast with some confidence. It struggles with:</p>
+<ul><li>very young companies that are still making losses, because almost all the value sits far in the future</li><li>banks and lenders, where debt is the raw material of the business, so free cash flow loses its usual meaning</li><li>businesses whose profits swing with a commodity price, where one good year makes a poor starting point</li></ul>
+<p>In those cases people usually lean on other methods, such as comparing the company with similar ones, and use a DCF as a cross-check.</p>
+<h2 id="the-short-version">The short version</h2>
+<ul><li>A business is worth the cash it will produce, brought back to today.</li><li>Forecast a few years, then value everything after that in one line.</li><li>That one line often decides most of the answer, so look at it hardest.</li><li>Give a range, and say which assumption moves it.</li></ul>
+<p>The <a href="../tools/dcf.html">DCF calculator</a> opens with these same inputs and shows both the terminal share and the grid. To see every cell, download the <a href="../resources.html#dcf-model">Excel model</a>.</p></div></div>
+</article>
+<nav class="wrap more" aria-label="Related"><a class="card" href="first-year-of-an-emi.html"><span>Read next</span><b>Where the first year of your EMI goes</b></a><a class="card" href="../tools/dcf.html"><span>Try the numbers</span><b>DCF calculator</b></a><a class="card" href="../resources.html#dcf-model"><span>Free file</span><b>Five-year DCF model</b></a><a class="card" href="../ask.html"><span>Still not clear?</span><b>Ask a question</b></a></nav>
+
+</main>
+<footer class="foot"><div class="wrap foot-in">
+  <p>© Mukul Goyal. For learning only, not investment, tax or legal advice. <a href="../privacy.html">Privacy</a></p>
+  <div class="foot-r"><div class="logos"><a href="https://www.linkedin.com/in/mukulgoyal30/" aria-label="LinkedIn" target="_blank" rel="noopener"><img class="lg lg-linkedin" src="../assets/img/logos/linkedin.png" alt="" width="32" height="32"></a><a href="https://www.instagram.com/_mukul.goyal/" aria-label="Instagram" target="_blank" rel="noopener"><img class="lg lg-instagram" src="../assets/img/logos/instagram.svg" alt="" width="32" height="32"></a><a href="https://www.youtube.com/channel/UCrnnc8oRwkljtzzZK6Nwyog" aria-label="YouTube" target="_blank" rel="noopener"><img class="lg lg-youtube" src="../assets/img/logos/youtube.svg" alt="" width="40" height="28"></a><a href="mailto:financesimplifiedbymukul@gmail.com" aria-label="Email"><img class="lg lg-email" src="../assets/img/logos/gmail.svg" alt="" width="37" height="28"></a></div></div>
+</div></footer>
+<script src="../assets/js/calc.js"></script>
+<script src="../assets/js/site.js"></script>
+
+</body>
+</html>
