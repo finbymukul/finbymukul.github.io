@@ -19,6 +19,34 @@
   // Links inside the site skip the opening animation; opening or reloading the site plays it.
   document.addEventListener("click", (e) => { const a = e.target.closest("a[href]"); if (a && a.hash && a.pathname.replace("index.html", "") === location.pathname.replace("index.html", "")) { const m = a.closest("dialog"); if (m) m.close(); } else if (a && a.origin === location.origin && !a.target) try { sessionStorage.setItem("fin-inside", "1"); } catch (x) { /* private mode */ } });
 
+  // Email buttons. A phone opens its own email app. A computer often has none, so Gmail opens in a new tab with the
+  // same message filled in, and a small note offers the other ways.
+  Fin.mail = (to, subject, body) => `mailto:${to}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body.replace(/\r?\n/g, "\r\n"))}`;
+  let note = null, timer = 0;
+  const hush = () => { clearTimeout(timer); if (note) note.hidden = true; };
+  const later = () => { clearTimeout(timer); timer = setTimeout(() => { if (note && !note.matches(":hover,:focus-within")) hush(); else later(); }, 15000); };
+  const tell = (link, to, opened) => {
+    if (!note) { note = document.createElement("div"); note.className = "mail-note"; note.innerHTML = '<p role="status"></p><a class="txt" data-app>Use my email app</a><button type="button" class="txt" data-addr>Copy the address</button><button type="button" class="mail-x" aria-label="Close">×</button>'; document.body.append(note); $(".mail-x", note).addEventListener("click", hush); }
+    note.hidden = false; const p = $("p", note);
+    p.textContent = opened ? "Gmail opened in a new tab." : "Your browser blocked the new tab.";
+    $("[data-app]", note).href = link;
+    $("[data-addr]", note).onclick = async () => { try { await navigator.clipboard.writeText(to); p.textContent = "Address copied."; } catch (e) { p.textContent = to; } };
+    later();
+  };
+  Fin.write = (link) => {
+    if (!matchMedia("(hover: hover) and (pointer: fine)").matches) { location.href = link; return; }
+    const [to, rest = ""] = link.slice(7).split("?"), q = {};
+    rest.split("&").forEach((x) => { const i = x.indexOf("="); if (i > 0) q[x.slice(0, i)] = decodeURIComponent(x.slice(i + 1)).replace(/\r\n/g, "\n"); });
+    const tab = window.open(`https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(to)}&su=${encodeURIComponent(q.subject || "")}&body=${encodeURIComponent(q.body || "")}`, "_blank");
+    if (tab) tab.opener = null;
+    tell(link, to, !!tab);
+  };
+  document.addEventListener("visibilitychange", () => { if (!document.hidden && note && !note.hidden) later(); });
+  document.addEventListener("click", (e) => {
+    const a = e.target.closest('a[href^="mailto:"]'); if (!a || a.hasAttribute("data-app") || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
+    e.preventDefault(); const d = a.closest("dialog"); if (d) d.close(); Fin.write(a.href);
+  });
+
   // Dialogs: the browser handles focus and Escape; we add the close buttons and backdrop.
   Fin.openDialog = (d) => { d.showModal(); document.documentElement.style.overflow = "hidden"; };
   $$("dialog").forEach((d) => {

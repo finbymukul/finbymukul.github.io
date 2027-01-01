@@ -1,5 +1,5 @@
-/* Writes a question as an email for the visitor to send from their own email app.
-   Nothing here makes a network request or touches storage. */
+/* Writes a question as an email for the visitor to send from their own email. See Fin.write in site.js.
+   Nothing typed here is stored. */
 (function () {
   const { $, $$, calm } = Fin, form = $("#ask"), steps = $$("[data-step]", form), q = $("#a-q"), name = $("#a-name"), ok = $("#a-ok"), see = $("#a-see"), said = $("#a-said");
   const blank = see.textContent;
@@ -13,7 +13,7 @@
   form.addEventListener("submit", (e) => {
     e.preventDefault(); if (!check()) return q.focus();
     said.textContent = ""; go(1);
-    const a = document.createElement("a"); a.href = `mailto:${form.dataset.to}?subject=${encodeURIComponent("A money question")}&body=${encodeURIComponent(message().replace(/\n/g, "\r\n"))}`; a.click();
+    const link = Fin.mail(form.dataset.to, "A money question", message()); $("[data-step] a[href^=mailto]", form).href = link; Fin.write(link);
   });
   q.addEventListener("input", () => { draw(); if (q.getAttribute("aria-invalid")) check(); });
   $$(".ideas button").forEach((b) => b.addEventListener("click", () => { q.value = b.textContent; draw(); check(); q.focus(); }));
