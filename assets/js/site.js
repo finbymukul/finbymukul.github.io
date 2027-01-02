@@ -76,10 +76,13 @@
   // Search + category filter, shared by Resources, Blog and the dictionary.
   Fin.finder = (noun, onChange, sel = "#index > li") => {
     const q = $("#q"), items = $$(sel), count = $("#count"), none = $("#none"), list = $("#index");
+    const plain = (s) => s.toLowerCase().replace(/['’]/g, ""), text = new Map(items.map((li) => [li, plain(li.dataset.text)]));
+    // A search matches the start of a word, so "EMI" does not find "premium".
+    const has = (s, t) => { for (let i = s.indexOf(t); i >= 0; i = s.indexOf(t, i + 1)) if (!i || !/[a-z0-9]/.test(s[i - 1])) return true; return false; };
     const run = () => {
-      const terms = q.value.trim().toLowerCase().split(/\s+/).filter(Boolean), cat = $("input[name=cat]:checked").value;
+      const terms = plain(q.value).trim().split(/\s+/).filter(Boolean), cat = $("input[name=cat]:checked").value;
       const shown = items.filter((li) => {
-        const ok = (cat === "All" || li.dataset.cat === cat) && terms.every((t) => li.dataset.text.includes(t));
+        const ok = (cat === "All" || li.dataset.cat === cat) && terms.every((t) => has(text.get(li), t));
         if (ok && li.hidden && !calm.matches) li.animate([{ opacity: 0, transform: "translateY(8px)" }, {}], { duration: 220, easing: "ease-out" });
         li.hidden = !ok; return ok;
       });
